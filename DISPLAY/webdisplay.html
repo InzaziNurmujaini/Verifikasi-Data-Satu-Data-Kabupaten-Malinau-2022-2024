@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabel Gambar & Video</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f9f9f9;
+      }
+      .navbar {
+        display: flex;               /* aktifkan flex supaya gampang atur posisi */
+        justify-content: flex-start; /* biar konten rata kiri */
+        align-items: center;         /* biar logo rata tengah vertikal */
+        padding: 10px;
+        background-color: #0f12af;
+        color: white;
+      }
+
+      .navbar .img {
+        height: 100px;   /* atur tinggi logo */
+        width: auto;    /* otomatis menyesuaikan lebar sesuai proporsi */
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      /* === Tabel Media (Gambar & Video) === */
+      .media-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 40px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        border-spacing: 10px;
+        align-items: center;
+      
+      }
+      .media-table td {
+        border: 1px solid #ddd;
+        padding: 0;
+        text-align: center;
+        border-radius: 8px;
+        border-spacing: 2px;
+        align-content: center; 
+      }
+      img,
+      video {
+        width: 95%;
+        height: 300px;
+        object-fit: cover;
+        display: block;
+        border-radius: 8px;
+        border-spacing: 2px;
+        align-content: center;
+      }
+
+      .media-col-1 {
+        width: 50%;
+          }
+      
+      .media-col-2 {
+        width: 50%;
+      }
+
+      .slideshow-container {
+        position: relative;
+        width: 95%;      /* biar sama seperti ukuran gambar */
+        height: 300px;   /* samakan tinggi dengan gambar */
+        margin: auto;
+      }
+
+      .slideshow-container img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+        display: none;   /* default disembunyikan */
+      }
+
+
+
+      /* === Tabel Informasi === */
+      .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .info-table caption {
+        caption-side: top;
+        padding: 10px;
+        font-weight: bold;
+        font-size: 18px;
+        /*background: #4CAF50;*/
+        color: rgb(10, 9, 9);
+        text-align: center;
+      }
+      .info-table th,
+      .info-table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: center;
+      }
+      .info-table th {
+        background: #b55a05;
+        font-weight: bold;
+      }
+      .info-table tr:nth-child(even) td {
+        background: #f9f9f9;
+      }
+      .info-table tr:hover td {
+        background: #eafbea;
+      }
+
+      
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <img src="logo media.png" alt="Logo" class="img" />
+    </nav>
+
+    <h2>Contoh Tampilan dengan Tabel</h2>
+
+    <!-- Bagian Gambar & Video -->
+    <section class="display">
+      <table class="media-table">
+        <tr>
+          <td class="media-col-1">
+            <div class="slideshow-container gambar-slideshow">
+              <img src="imgsatu.jpg" alt="Gambar 1" class="slide-gambar" />
+              <img src="imgdua.jpg" alt="Gambar 2" class="slide-gambar" />
+              <img src="imgtiga.jpg" alt="Gambar 3" class="slide-gambar" />
+              <img src="imgempat.jpg" alt="Gambar 4" class="slide-gambar" />
+              <img src="imglima.jpg" alt="Gambar 5" class="slide-gambar" />
+              <img src="imgenam.jpg" alt="Gambar 6" class="slide-gambar" />
+            </div>
+          </td>
+
+          <td class="media-col-2">
+            <div class="slideshow-container video-slideshow">
+              <video class = "slide-video" muted>
+                <source src="1477868_Nature_Animal_3840x2160.mp4" type="video/mp4" />
+              </video>
+              <video class = "slide-video" muted>
+                <source src="5124106_People_Person_3840x2160.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- Bagian Informasi -->
+    <section class="informasi-kegiatan">
+      <table class="info-table">
+        <caption>
+          INFORMASI KEGIATAN
+        </caption>
+        <tr>
+          <th>KEGIATAN</th>
+          <th>TEMPAT</th>
+          <th>TANGGAL PELAKSANAAN</th>
+        </tr>
+        <tr>
+          <td>Jill</td>
+          <td>Smith</td>
+          <td>50</td>
+        </tr>
+        <tr>
+          <td>Eve</td>
+          <td>Jackson</td>
+          <td>94</td>
+        </tr>
+      </table>
+    </section>
+
+
+    
+  <script>
+let slideIndexGambar = 0;
+let slideIndexVideo = 0;
+
+let slidesGambar = document.getElementsByClassName("slide-gambar");
+let slidesVideo = document.getElementsByClassName("slide-video");
+
+function showSlidesGambar() {
+  for (let i = 0; i < slidesGambar.length; i++) {
+    slidesGambar[i].style.display = "none";
+  }
+  slideIndexGambar++;
+  if (slideIndexGambar > slidesGambar.length) { slideIndexGambar = 1 }
+
+  slidesGambar[slideIndexGambar-1].style.display = "block";
+  setTimeout(showSlidesGambar, 3000); // ganti gambar tiap 3 detik
+}
+
+function showSlidesVideo() {
+  for (let i = 0; i < slidesVideo.length; i++) {
+    slidesVideo[i].style.display = "none";
+    slidesVideo[i].pause();
+    slidesVideo[i].currentTime = 0;
+  }
+  slideIndexVideo++;
+  if (slideIndexVideo > slidesVideo.length) { slideIndexVideo = 1 }
+
+  let currentVideo = slidesVideo[slideIndexVideo-1];
+  currentVideo.style.display = "block";
+  currentVideo.play();
+
+  currentVideo.onended = () => {
+    setTimeout(showSlidesVideo, 1000);
+  };
+}
+
+// mulai kedua slideshow
+showSlidesGambar();
+showSlidesVideo();
+</script>
+
+
+  </body>
+</html>
